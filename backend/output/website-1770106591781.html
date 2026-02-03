@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back - Secure Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6a67ee; /* A vibrant purple */
+            --secondary-color: #5552d9; /* A darker purple */
+            --text-color: #333;
+            --light-text-color: #666;
+            --bg-color: #f8faff; /* Light blueish-white background */
+            --card-bg-color: #ffffff;
+            --border-color: #e0e0e0;
+            --input-bg-color: #f3f4f7;
+            --font-inter: 'Inter', sans-serif;
+            --font-poppins: 'Poppins', sans-serif;
+        }
+
+        /* Basic Reset & Box Sizing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body & Typography */
+        body {
+            font-family: var(--font-inter);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-poppins);
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1em;
+            color: var(--light-text-color);
+            margin-bottom: 20px;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        /* Container Layout */
+        .login-wrapper {
+            display: flex;
+            background-color: var(--card-bg-color);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            max-width: 1200px;
+            width: 100%;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .login-image-section {
+            flex: 1;
+            background-color: var(--primary-color); /* Background for visual contrast */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            animation: imagePop 0.6s ease-out forwards;
+            animation-delay: 0.3s;
+            opacity: 0; /* Start hidden */
+            background-color: #ccc; /* Placeholder background color */
+        }
+        
+        .login-image-section .main-image {
+            width: 80%; /* Larger image */
+            height: 300px; 
+            margin-bottom: 20px;
+        }
+        .login-image-section .image-row {
+            display: flex;
+            gap: 20px;
+        }
+        .login-image-section .small-image {
+            width: 45%; /* Smaller images */
+            height: 150px; 
+        }
+
+        .login-form-section {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+            font-size: 0.9em;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1em;
+            color: var(--text-color);
+            background-color: var(--input-bg-color);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            -webkit-appearance: none; /* For consistent styling on iOS */
+        }
+
+        input[type="email"]::placeholder,
+        input[type="password"]::placeholder {
+            color: var(--light-text-color);
+            opacity: 0.7;
+        }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 103, 238, 0.2);
+            outline: none;
+            background-color: var(--card-bg-color); /* Lighten background on focus */
+        }
+
+        /* Buttons */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--card-bg-color);
+            box-shadow: 0 4px 15px rgba(106, 103, 238, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(106, 103, 238, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(106, 103, 238, 0.2);
+        }
+
+        /* Secondary Actions */
+        .secondary-actions {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Trust Microcopy */
+        .trust-microcopy {
+            text-align: center;
+            font-size: 0.85em;
+            color: var(--light-text-color);
+            margin-top: 30px;
+            padding: 15px 20px;
+            background-color: var(--input-bg-color);
+            border-radius: 8px;
+            border: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0; /* Start hidden */
+            animation: slideInUp 0.6s ease-out forwards;
+            animation-delay: 0.8s;
+        }
+        .trust-microcopy::before {
+            content: '🔒'; /* Lock emoji for security */
+            font-size: 1.2em;
+            transform: translateY(1px); /* Minor alignment adjustment */
+        }
+
+        /* Footer Note */
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.8em;
+            color: var(--light-text-color);
+            opacity: 0; /* Start hidden */
+            animation: fadeIn 0.8s ease-out forwards;
+            animation-delay: 1.2s;
+        }
+        .footer-note a {
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes imagePop {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .login-wrapper {
+                flex-direction: column;
+                max-width: 500px;
+            }
+
+            .login-image-section {
+                padding: 30px;
+                order: -1; /* Place image section at the top */
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .login-image-section .main-image {
+                width: 70%;
+                height: 250px;
+            }
+            .login-image-section .image-row {
+                flex-direction: column; /* Stack images in a column */
+                align-items: center;
+                gap: 15px;
+            }
+            .login-image-section .small-image {
+                width: 60%; /* Make smaller images larger on small screens */
+                height: 120px;
+            }
+
+            .login-form-section {
+                padding: 40px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 0.95em;
+            }
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 15px;
+            }
+            .login-form-section {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            p {
+                font-size: 0.9em;
+            }
+            .trust-microcopy {
+                font-size: 0.8em;
+            }
+            .footer-note {
+                font-size: 0.75em;
+            }
+            .btn {
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+            .login-image-section .main-image {
+                width: 90%;
+                height: 200px;
+            }
+            .login-image-section .small-image {
+                width: 70%;
+                height: 100px;
+            }
+            .secondary-actions {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-image-section">
+    <img src="/assets/images/img-1770106551264-0.jpg" alt="Dashboard overview" class="main-image">
+    
+    <div class="image-row">
+        <img src="/assets/images/img-1770106552042-1.jpg" alt="Analytics data" class="small-image">
+        
+        <img src="/assets/images/img-1770106552897-2.jpg" alt="Team collaboration" class="small-image">
+    </div>
+</div>
+
+        <div class="login-form-section">
+            <h1>Welcome Back.<br>Let’s Pick Up Where You Left Off.</h1>
+            <p>Sign in to access your personalized dashboard, insights, and tools designed to help you move faster and smarter.</p>
+
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your secure password" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sign In Securely</button>
+            </form>
+
+            <div class="secondary-actions">
+                <a href="#">Forgot your password?</a> <span>|</span> <a href="#">Create an account</a>
+            </div>
+
+            <div class="trust-microcopy">
+                Your data is encrypted and protected with industry-grade security.
+            </div>
+
+            <div class="footer-note">
+                By signing in, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
