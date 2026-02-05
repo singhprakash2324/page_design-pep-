@@ -34,8 +34,8 @@ Return ONLY complete HTML code.`;
         if (match) html = match[1];
         
         images.forEach((img, i) => {
-            const tag = `<img src="${img.localPath}" alt="${img.description || 'Image'}" style="max-width:100%;height:auto;" />`;
-            html = html.replace(new RegExp(`IMAGE_PLACEHOLDER_${i}`, 'g'), tag);
+            const tag = `${img.localPath}" alt="${img.description || 'Image'}" style="max-width:100%;height:auto;" />`;
+            html = html.replaceAll(new RegExp(`IMAGE_PLACEHOLDER_${i}`, 'g'), tag);
         });
         
         return html;
